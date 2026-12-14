@@ -88,17 +88,21 @@ export async function drawBanDo(b: BanDo, at: Date): Promise<HTMLCanvasElement> 
   ring(186, face);
   g.strokeStyle = "#A7ADB6";
   g.lineWidth = 1.6;
-  for (let i = 0; i < 120; i++) ray(i * 3, 186, i % 5 === 0 ? 178 : 182);
-  [178, 156, 134, 54].forEach((r) => ring(r));
-  for (let i = 0; i < 24; i++) ray(255 + i * 15 + 7.5, 178, 156);
-  for (const h of HUONG) { ray(h.goc + 22.5, 156, 134); ray(h.goc + 22.5, 134, 54); }
+  // độ: Bắc = 0° clockwise; on this face Đông is at the top, so bearing B sits at B − 90°
+  for (let b = 0; b < 360; b++) { g.lineWidth = b % 15 === 0 ? 2.2 : b % 5 === 0 ? 1.4 : 0.8; ray(b - 90, 186, b % 15 === 0 ? 177 : b % 5 === 0 ? 180.5 : 183); }
+  g.lineWidth = 1.6;
+  [166, 144, 122, 54].forEach((r) => ring(r));
+  for (let i = 0; i < 24; i++) ray(255 + i * 15 + 7.5, 166, 144);
+  for (const h of HUONG) { ray(h.goc + 22.5, 144, 122); ray(h.goc + 22.5, 122, 54); }
   g.textAlign = "center";
   g.textBaseline = "middle";
   const han = "'Noto Serif TC', 'Noto Serif SC', 'PMingLiU', serif";
   g.fillStyle = "#E6E9EE";
-  SON.forEach((s, i) => { const [x, y] = at0(255 + i * 15, 167); g.font = `${i % 3 === 1 ? 600 : 500} ${(i % 3 === 1 ? 13 : 11.5) * u}px ${han}`; g.fillText(s, x, y); });
+  for (let b = 0; b < 360; b += 15) { const [x, y] = at0(b - 90, 171.5); g.fillStyle = b % 90 === 0 ? "#F3D9CF" : "#E6E9EE"; g.font = `600 ${(b % 90 === 0 ? 7.4 : 6.2) * u}px ${body}`; g.fillText(`${b}°`, x, y); }
+  g.fillStyle = "#E6E9EE";
+  SON.forEach((s, i) => { const [x, y] = at0(255 + i * 15, 155); g.font = `${i % 3 === 1 ? 600 : 500} ${(i % 3 === 1 ? 13 : 11.5) * u}px ${han}`; g.fillText(s, x, y); });
   g.font = `700 ${15.5 * u}px ${han}`;
-  for (const h of HUONG) { const [x, y] = at0(h.goc, 145); g.fillText(QUAI[h.id], x, y); }
+  for (const h of HUONG) { const [x, y] = at0(h.goc, 133); g.fillText(QUAI[h.id], x, y); }
   // the rim engraving, along the top
   const rim = `Bản Đồ Tịnh Hoá · Gia chủ ${b.ten} · Phong Thuỷ Là Tịnh`;
   g.font = `600 ${9 * u}px ${body}`;
@@ -114,18 +118,18 @@ export async function drawBanDo(b: BanDo, at: Date): Promise<HTMLCanvasElement> 
   }
   // the vermilion mark on the rim, resting on Đông
   g.fillStyle = C.son;
-  { const [x1, y1] = at0(0, 177), [x2, y2] = at0(-1.7, 186), [x3, y3] = at0(1.7, 186); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineTo(x3, y3); g.fill(); }
+  { const [x1, y1] = at0(0, 178), [x2, y2] = at0(-1.4, 186), [x3, y3] = at0(1.4, 186); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineTo(x3, y3); g.fill(); }
   // the eight cung
   for (const h of HUONG) {
     const l = b.la[h.id];
-    const [x, y] = at0(h.goc, 94);
+    const [x, y] = at0(h.goc, h.goc % 90 ? 80 : 88); // the diagonal names are wide: keep them off the quẻ ring
     g.textAlign = "center";
     g.textBaseline = "middle";
     g.fillStyle = "#E6E9EE";
-    g.font = `600 28px ${body}`;
-    g.fillText(h.ten, x, y - 86);
+    g.font = `600 25px ${body}`;
+    g.fillText(h.ten, x, y - 72);
     g.textBaseline = "alphabetic";
-    card(g, l, x - 46, y - 66, 92, disp);
+    card(g, l, x - 41, y - 54, 82, disp);
   }
   g.textBaseline = "alphabetic";
   // the heart: the logo, as it is
@@ -142,7 +146,7 @@ export async function drawBanDo(b: BanDo, at: Date): Promise<HTMLCanvasElement> 
     let y = ys[col];
     const l = b.la[h.id], n = NGHIA[l.hang], note = GHI_CHU_CHAT[laKey(l)];
     g.textAlign = "left";
-    g.fillStyle = "#E6E9EE";
+    g.fillStyle = C.ink;
     g.font = `600 28px ${body}`;
     g.fillText(`${h.ten} · ${laTen(l)} · ${n.chu}`, x, y);
     y += 34;

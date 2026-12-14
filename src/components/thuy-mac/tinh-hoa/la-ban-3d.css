@@ -12,8 +12,8 @@
 .lb3d-edge::after { content: ""; transform: translateZ(-12px); filter: brightness(0.6); }
 
 /* the parts lift off the face at their own depth */
-.lb3d-tilt .lb-cung { translate: 0 0 26px; transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s, border-color 0.3s; }
-.lb3d-tilt .lb-cung:hover, .lb3d-tilt .lb-cung.is-chon { translate: 0 0 42px; }
+.lb3d-tilt .lb-cung { translate: 0 0 26px; transition: translate 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s, border-color 0.16s; }
+.lb3d-tilt .lb-cung:hover, .lb3d-tilt .lb-cung.is-chon { translate: 0 0 32px; }
 .lb3d-tilt .lb-cung .thCard { box-shadow: 0 10px 14px -6px rgba(5, 10, 20, 0.7); }
 .lb3d-tilt .lb-heart { transform: translate(-50%, -50%) translateZ(54px); }
 .lb3d-tilt .lb-heart img { filter: drop-shadow(0 16px 14px rgba(5, 10, 20, 0.65)); }

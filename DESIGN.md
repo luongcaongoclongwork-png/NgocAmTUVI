@@ -163,7 +163,7 @@ All load the Vietnamese subset through next/font. (Playfair Display remains only
 - **Label** (Be Vietnam Pro 500, 13–20px, letter-spacing 0.2–0.26em, uppercase): only the reign line and a few group names where the label carries real information.
 
 ### Named Rules
-**The Two Hands Rule.** Cormorant writes, Be Vietnam Pro informs; no third family enters the public site.
+**The Two Hands Rule.** Cormorant writes, Be Vietnam Pro informs; no third family enters the public site. One exception: the Hán characters engraved on the la bàn and the 24 sơn (Bản Đồ Tịnh Hoá, Kinh Dịch) use Noto Serif TC, because neither family has CJK glyphs; the engraved ring numerals there may go below Caption, as engraving, never as reading text.
 
 **The 14px Floor Rule.** Nothing read is under 14px and reading text is never under 16px; reading sizes are whole pixels.
 
@@ -248,7 +248,7 @@ The lineage "Hậu nhân Khâm Thiên Giám" in Cormorant 500 over a bronze hair
 ### Don't:
 - **Don't** add a dark mode or dark-toned sections beyond the ink footer.
 - **Don't** centre the main headings or the opening text.
-- **Don't** use fortune-telling imagery (crystal balls, zodiac wheels as decoration, tarot, mystical purple, star-and-moon kitsch), dragons as a page's decoration (the print sheet's existing roof finial stays), or Dunhuang figures (apsaras, Buddhas, bodhisattvas).
+- **Don't** use fortune-telling imagery (crystal balls, zodiac wheels as decoration, tarot, mystical purple, star-and-moon kitsch), dragons as a page's decoration (the print sheet's existing roof finial stays; one exception, owner 2026-11-04: Phong Thuỷ Là Tịnh's Bản Đồ Tịnh Hoá may carry a Nguyễn-style dragon hidden in clouds, faint bronze engraving on dó paper, `public/images/tinh-hoa/`), or Dunhuang figures (apsaras, Buddhas, bodhisattvas).
 - **Don't** recolour or remove the Dunhuang clouds, gilt sun and lotus already in the paintings; they keep their own colours.
 - **Don't** replace the painterly golden-hour landscapes with sparse line-engraving or generative "code art" backgrounds; new images extend the current paintings.
 - **Don't** use SaaS or tech looks: gradient blobs, glassmorphism, neon, big rounded cards everywhere, bento grids, emoji.
