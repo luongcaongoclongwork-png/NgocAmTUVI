@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { InkClose, InkHero, InkPage, InkSection } from "@/components/thuy-mac/kit";
+import { InkClose, InkPage } from "@/components/thuy-mac/kit";
 import LapBanDo from "@/components/thuy-mac/tinh-hoa/LapBanDo";
 
 /* Lập Bản Đồ Tịnh Hoá: Thầy Tịnh draws a card for each of the eight directions of a home (owner-approved 2026-10-27). */
@@ -12,19 +12,10 @@ export const metadata: Metadata = {
 export default function LapBanDoPage() {
   return (
     <InkPage>
-      <InkHero
-        compact
-        scrolls={["Bản Đồ", "Tịnh Hoá"]}
-        lede={
-          <>
-            <p>Phong Thuỷ Là Tịnh</p>
-            <small>Tám hướng của một ngôi nhà, mỗi hướng một lá bài. Tấm bản đồ cho thấy từng chỗ trong nhà đang cần gì để được tịnh.</small>
-          </>
-        }
-      />
-      <InkSection id="lap-ban-do">
+      {/* navy for this tool only (owner, 2026-11): the scope lives in tinh-hoa.css, the rest of the site keeps its paper */}
+      <div className="thScope" id="lap-ban-do">
         <LapBanDo mapPath="/phong-thuy/ban-do-tinh-hoa" />
-      </InkSection>
+      </div>
       <InkClose />
     </InkPage>
   );

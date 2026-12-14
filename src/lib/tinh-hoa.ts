@@ -44,7 +44,7 @@ export const NGHIA: Record<Hang, Nghia> = {
   "7": { chu: "Vượt lên", tinhChat: "Chỗ này mang hình chim muông, tức là bậc thang: có một trở ngại cần theo đó mà bước lên. Hợp với hình ảnh sóng nước.", nen: "Rất dễ an vị Thần Tài ở đây." },
   "8": { chu: "Tụ khí", tinhChat: "Chỗ này rất sáng, nên nhà khó tụ khí.", nen: "Làm cho kín đáo để tụ khí; nếu có hoa, chọn hoa màu trầm, đậm." },
   "9": { chu: "Thanh sạch", tinhChat: "Chỗ này như sợi lông, sợi kim tuyến hay lá cỏ mỏng thưa: nhà dễ bám bụi.", nen: "Giữ sạch, và đặt vật phong thuỷ chuyên về quả." },
-  "10": { chu: "Gia đạo", tinhChat: "Chỗ này liên quan đến gia đình, nhà dễ có lời qua tiếng lại. Có thể có người không thiện cảm với mình, nên cần giữ hoà khí.", nen: "Đặt vật phong thuỷ cho gia đình yên vui, ấm cúng; trồng cây hoặc làm vườn; có thể đặt thêm bùa trấn.", tranh: "Làm lễ tùy tiện ở đây thường không được việc." },
+  "10": { chu: "Gia đạo", tinhChat: "Chỗ này liên quan đến gia đình, nhà dễ có lời qua tiếng lại. Có thể có người không thiện cảm với mình, nên cần giữ hoà khí. Nơi này đã từng làm nhiều lễ mà không được việc.", nen: "Đặt vật phong thuỷ cho gia đình yên vui, ấm cúng; trồng cây hoặc làm vườn; có thể đặt thêm bùa trấn." }, // owner 2026-11-05: the lễ line is what has happened here, not a warning
   J: { chu: "Sự nghiệp", tinhChat: "Chỗ này trợ cho người đàn ông trong nhà.", nen: "Đặt vật phong thuỷ theo học hành, sự nghiệp." },
   Q: { chu: "Tâm linh", tinhChat: "Chỗ này mang ý nghĩa xuyên thấu, trong suốt, thường là nơi tâm linh, và nên ở chỗ cao nhất trong nhà.", nen: "Vật phong thuỷ đặt ở đây phải thật cao cấp; nếu không thì thôi, không đặt." },
   K: { chu: "Cân bằng", tinhChat: "Chỗ này dễ mất cân bằng, mất thăng bằng, khập khiễng.", nen: "Đặt vật phong thuỷ cân bằng, dạng hình tròn.", tranh: "Không hợp để đông người ở đây." },
@@ -61,10 +61,42 @@ export const laTen = (l: La) => `${l.hang === "A" ? "Át" : l.hang} ${CHAT.find(
 
 /** The map travels from the form to its page in sessionStorage only: it never leaves the device. */
 const KEY = "ngocam-ban-do-tinh-hoa";
-export function luuBanDo(b: BanDo) {
+/** False when the browser refuses storage (private mode, full): the caller must not move on as if it were kept. */
+export function luuBanDo(b: BanDo): boolean {
   try {
     sessionStorage.setItem(KEY, JSON.stringify(b));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** The form in progress, kept for this tab only so a reload does not lose it. Never sent anywhere. */
+export type BanNhap = { ten: string; ngay: string; thang: string; nam: string; diaChi: string; la: Partial<Record<Huong, La>> };
+const NHAP = "ngocam-ban-do-tinh-hoa-nhap";
+export function luuNhap(n: BanNhap) {
+  try {
+    sessionStorage.setItem(NHAP, JSON.stringify(n));
   } catch {}
+}
+export function docNhap(): BanNhap | null {
+  try {
+    const n = JSON.parse(sessionStorage.getItem(NHAP) ?? "null") as BanNhap | null;
+    if (!n || typeof n.ten !== "string" || typeof n.la !== "object" || !n.la) return null;
+    // keep only well-formed cards on known directions, and never the same card twice
+    const seen = new Set<string>();
+    const la: Partial<Record<Huong, La>> = {};
+    for (const h of HUONG) {
+      const l = n.la[h.id];
+      if (!l || !HANG.includes(l.hang) || !CHAT.some((c) => c.id === l.chat) || seen.has(laKey(l))) continue;
+      seen.add(laKey(l));
+      la[h.id] = { hang: l.hang, chat: l.chat };
+    }
+    const str = (v: unknown) => (typeof v === "string" ? v : "");
+    return { ten: n.ten, ngay: str(n.ngay), thang: str(n.thang), nam: str(n.nam), diaChi: str(n.diaChi), la };
+  } catch {
+    return null;
+  }
 }
 export function docBanDo(): BanDo | null {
   try {
@@ -90,15 +122,17 @@ export function docGanDay(): BanDoLuu[] {
     return [];
   }
 }
-/** Saves a map at the top of the list; the same home and cards replace their older copy. */
-export function luuGanDay(b: BanDo): BanDoLuu[] {
+/** Saves a map at the top of the list; the same home and cards replace their older copy. `ok` is false when the browser refused. */
+export function luuGanDay(b: BanDo): { list: BanDoLuu[]; ok: boolean } {
   const sig = (x: BanDo) => `${x.ten}|${x.diaChi}|${HUONG.map((h) => laKey(x.la[h.id])).join(",")}`;
   const item: BanDoLuu = { id: String(Date.now()), lapLuc: new Date().toISOString(), banDo: b };
   const list = [item, ...docGanDay().filter((x) => sig(x.banDo) !== sig(b))].slice(0, GAN_DAY_MAX);
   try {
     localStorage.setItem(GAN_DAY, JSON.stringify(list));
-  } catch {}
-  return list;
+    return { list, ok: true };
+  } catch {
+    return { list: docGanDay(), ok: false };
+  }
 }
 export function xoaGanDay(id: string): BanDoLuu[] {
   const list = docGanDay().filter((x) => x.id !== id);
