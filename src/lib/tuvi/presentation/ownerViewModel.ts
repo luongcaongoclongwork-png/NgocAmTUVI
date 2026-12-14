@@ -19,6 +19,7 @@ export interface OwnerChartViewModel {
   solarYear?: number;
   solarMonth?: number;
   solarDay?: number;
+  lunarYear?: number;
   lunarMonth?: number;
   lunarDay?: number;
   lunarIsLeap?: boolean;
@@ -52,10 +53,10 @@ function parseSolarDate(solarDate: string): { year?: number; month?: number; day
   return { year: Number(match[1]), month: Number(match[2]), day: Number(match[3]) };
 }
 
-function parseLunarDate(lunarDate: string): { day?: number; month?: number; isLeap: boolean } {
+function parseLunarDate(lunarDate: string): { day?: number; month?: number; year?: number; isLeap: boolean } {
   const match = /^(\d+)\/(\d+)(?:\s*\(nhu[aậ]n\))?\/(\d+)/.exec(lunarDate);
   if (!match) return { isLeap: false };
-  return { day: Number(match[1]), month: Number(match[2]), isLeap: lunarDate.includes("nhuận") };
+  return { day: Number(match[1]), month: Number(match[2]), year: Number(match[3]), isLeap: lunarDate.includes("nhuận") };
 }
 
 export function getOwnerChartViewModel(
@@ -74,6 +75,7 @@ export function getOwnerChartViewModel(
     solarYear: solar.year,
     solarMonth: solar.month,
     solarDay: solar.day,
+    lunarYear: lunar.year,
     lunarMonth: lunar.month,
     lunarDay: lunar.day,
     lunarIsLeap: lunar.isLeap,
@@ -98,4 +100,13 @@ export function getOwnerChartViewModel(
     viewingYearGanzhi: horoscope ? `${horoscope.yearly.heavenlyStem} ${horoscope.yearly.branch}` : undefined,
     viewingAge: horoscope?.age,
   };
+}
+
+/**
+ * The birth year as Trung Cung shows it: the solar year, and the lunar year in brackets when the birthday falls before
+ * Tết (owner 2026-11-25, same as Tháng and Ngày): 19/01/2005 → "2005 (2004)", whose can chi is Giáp Thân.
+ */
+export function namHienThi(vm: Pick<OwnerChartViewModel, "solarYear" | "lunarYear">): string | undefined {
+  if (vm.solarYear === undefined) return undefined;
+  return vm.lunarYear !== undefined && vm.lunarYear !== vm.solarYear ? `${vm.solarYear} (${vm.lunarYear})` : String(vm.solarYear);
 }

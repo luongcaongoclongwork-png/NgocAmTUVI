@@ -1,4 +1,4 @@
-import { getOwnerChartViewModel } from "@/lib/tuvi/presentation/ownerViewModel";
+import { getOwnerChartViewModel, namHienThi } from "@/lib/tuvi/presentation/ownerViewModel";
 import { getXtdStarNameByVietnameseName, getXtdPalaceName, getXtdCucName, XTD_ROW_LABELS } from "@/data/tuvi/xuyen-tam-diem";
 import type { VietnameseChartDTO, VietnameseHoroscopeDTO } from "@/lib/tuvi/types/VietnameseChart";
 
@@ -45,7 +45,7 @@ export function XtdMobileCenterDetail({
         <section>
           <p className="tracking-label mb-1 text-[12px] font-medium uppercase text-walnut/55">Sinh thần</p>
           <Row label="Giới tính" value={vm.gender} />
-          <Row label="Năm" value={vm.solarYear} secondary={vm.yearGanzhi} />
+          <Row label="Năm" value={namHienThi(vm)} secondary={vm.yearGanzhi} />
           <Row
             label="Tháng"
             value={vm.solarMonth !== undefined ? `${vm.solarMonth}${vm.lunarMonth !== undefined ? ` (${vm.lunarMonth}${vm.lunarIsLeap ? " nhuận" : ""})` : ""}` : undefined}
