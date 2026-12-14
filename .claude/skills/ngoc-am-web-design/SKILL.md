@@ -86,7 +86,7 @@ Colors (CSS variables; provide light AND dark):
 Typography:
 - Display: Cormorant Garamond (600) — headings only. (v1 uses Playfair Display; the redesign directions may propose an alternative, but the owner must approve any display face that is not Cormorant.)
 - Body: Be Vietnam Pro (400/500/600).
-- Both load the `vietnamese` subset via next/font. Never use a font without full Vietnamese support.
+- Both load the `vietnamese` subset from `public/fonts` (`src/app/fonts.css`). Never use a font without full Vietnamese support.
 - Body 16px minimum, line length ~60–70 characters, serif body text gets extra line-height.
 
 Shape: small radii (2–4px) or none. Thin rules and borders instead of heavy shadows.

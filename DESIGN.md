@@ -147,7 +147,7 @@ A narrow, warm, low-saturation palette of paper, brown ink and one bronze, with 
 **Display Font:** Cormorant Garamond (with Georgia, serif), weights 500 and 600.
 **Body Font:** Be Vietnam Pro (with system-ui, sans-serif), weights 400, 500 and 600.
 **Numerals:** Noto Serif Display, for calendar and chart numerals. **Hán characters:** Noto Serif TC.
-All load the Vietnamese subset through next/font. (Playfair Display remains only in `/admin` and the chart tool's v1 parts.)
+All load the Vietnamese subset from `public/fonts` (`src/app/fonts.css`), not from Google. (Playfair Display remains only in `/admin` and the chart tool's v1 parts.)
 
 **Character:** Cormorant is the brush, high-contrast and literary, for everything that is "written" (names, lineage, scrolls, headings); Be Vietnam Pro is the clear modern hand for everything that is "read or done" (prose, buttons, labels, forms).
 
