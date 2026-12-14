@@ -1,0 +1,35 @@
+/* Xuyên Danh Tử Vi: the reading under the Lập Lá Số form. The three fires keep the colours of Xuyên Nhật: lamp, gold, ember. */
+.xd { --xd-nd: #b9772e; --xd-bq: #c9a25a; --xd-dt: #9c3a24; --xd-c: var(--accent); max-width: 920px; margin: 0 auto; color: var(--ink); display: grid; gap: clamp(32px, 5vw, 56px); }
+[data-diem="nhien-dang"] { --xd-c: var(--xd-nd); }
+[data-diem="boi-quang"] { --xd-c: var(--xd-bq); }
+[data-diem="do-ty"] { --xd-c: var(--xd-dt); }
+
+
+.xdRow { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 0; padding: 0; border: 0; }
+.xdRow legend { width: 100%; margin-bottom: 8px; color: var(--muted); font-size: 15px; }
+.xdPick { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-left: 3px solid var(--xd-c); border-radius: 3px; background: var(--raised); cursor: pointer; }
+.xdPick:has(input:checked) { background: color-mix(in srgb, var(--xd-c) 18%, var(--raised)); border-color: var(--xd-c); }
+.xdPick:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.xdPick input { accent-color: var(--accent); }
+
+.xdH { margin: 0 0 16px; font-family: var(--display); font-weight: 600; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.2; }
+.xdNote { margin: 0; color: var(--muted); }
+.xdChart { display: grid; gap: 18px; }
+.xdFacts { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--line); }
+.xdFacts > div, .xdChecks > div { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.xdFacts dt, .xdChecks dt { color: var(--muted); }
+.xdFacts dd, .xdChecks dd { margin: 0; line-height: 1.6; }
+.xdChoose { display: grid; gap: 20px; }
+
+.xdNames { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.xdName { padding: 22px clamp(16px, 3vw, 28px); border: 1px solid var(--line); border-top: 3px solid var(--xd-c); border-radius: 3px; background: var(--raised); }
+.xdName-h { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(26px, 3vw, 32px); }
+.xdName-sub { margin: 4px 0 14px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.xdChecks { margin: 0; }
+.xdBa { display: grid; gap: 6px; margin-top: 16px; padding-left: 14px; border-left: 2px solid var(--xd-c); }
+.xdBa p { margin: 0; line-height: 1.65; }
+.xdDisclaimer { margin: 0; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; line-height: 1.7; }
+
+@media (width < 640px) {
+  .xdFacts > div, .xdChecks > div { grid-template-columns: 1fr; gap: 2px; }
+}

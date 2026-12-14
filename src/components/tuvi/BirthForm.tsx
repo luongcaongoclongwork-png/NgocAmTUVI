@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import type { BirthInput } from "@/lib/tuvi/types/VietnameseChart";
 import type { GenerationStatus } from "./LapLaSoClient";
 import { CalendarSwitch, type CalendarType } from "./CalendarSwitch";
@@ -10,9 +10,9 @@ import { TimeSelect } from "./TimeSelect";
 import TargetYearStepper from "./TargetYearStepper";
 import { daysInSolarMonth, daysInLunarMonth, convertOnCalendarSwitch } from "@/lib/tuvi/calendar/lunarPreview";
 
-const inputClass =
+export const inputClass =
   "min-h-11 w-full border border-walnut/25 bg-ivory px-3 py-2.5 text-[16px] text-ink outline-none transition-colors focus:border-gold focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory";
-const labelClass = "ipToolLabel tracking-label mb-1.5 block text-[10px] font-medium uppercase text-walnut/60";
+export const labelClass = "ipToolLabel tracking-label mb-1.5 block text-[10px] font-medium uppercase text-walnut/60";
 
 function CheckIcon() {
   return (
@@ -36,6 +36,9 @@ export default function BirthForm({
   initialValue,
   onAwake,
   compactTime = false,
+  title = "Thông tin lá số",
+  submitLabel,
+  extra,
 }: {
   onSubmit: (input: BirthInput) => void;
   status: GenerationStatus;
@@ -48,6 +51,10 @@ export default function BirthForm({
   onAwake?: (touchedGroups: number) => void;
   /** The 12 Tử Vi hours come first; the exact hour and minute open only when asked for (owner, 2026-10-22). */
   compactTime?: boolean;
+  /** Lets another tool (Xuyên Danh) reuse this exact form: its own heading, button text and extra fields above the button. */
+  title?: string;
+  submitLabel?: string;
+  extra?: ReactNode;
 }) {
   const [exactTime, setExactTime] = useState(false);
   const [name, setName] = useState(initialValue?.name ?? "");
@@ -132,7 +139,7 @@ export default function BirthForm({
   return (
     <form onSubmit={handleSubmit} className="mx-auto max-w-[620px] space-y-7">
       <h2 className="ipToolTitle tracking-label text-center text-[13px] font-medium uppercase text-gold">
-        Thông tin lá số
+        {title}
       </h2>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto]" {...touchProps(0)}>
@@ -227,12 +234,14 @@ export default function BirthForm({
         </div>
       )}
 
+      {extra}
+
       <button
         type="submit"
         disabled={busy}
         className="ipToolSubmit tracking-label flex h-[50px] w-full items-center justify-center gap-2 border border-walnut bg-walnut text-[13px] font-medium uppercase text-ivory transition-[background-color,transform] duration-100 hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory active:scale-[0.98] disabled:cursor-wait disabled:opacity-70"
       >
-        {SUBMIT_LABEL[status]}
+        {status === "validating" ? SUBMIT_LABEL.validating : (submitLabel ?? SUBMIT_LABEL[status])}
         {!busy && <span aria-hidden="true">→</span>}
       </button>
     </form>

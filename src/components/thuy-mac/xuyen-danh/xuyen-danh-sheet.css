@@ -1,0 +1,23 @@
+/* Xuyên Danh on the lá số A4 sheet: print.css gives the page, paper and ink; this fills the space of the 12 cung. */
+.xds { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 4mm; margin: 1mm 6mm 0; padding: 5mm 6mm 3mm; background: rgba(247, 239, 226, 0.94); border: 0.3mm solid var(--print-gold); box-shadow: 0 0 0 1.2mm rgba(247, 239, 226, 0.6); overflow: hidden; color: var(--print-ink); font-size: 9.5pt; line-height: 1.45; }
+.xds-title { margin: 0; text-align: center; font-family: var(--display, "Cormorant Garamond", serif); font-weight: 600; font-size: 26pt; line-height: 1; color: var(--print-ink); }
+.xds-sub { margin: -2mm 0 0; text-align: center; color: var(--print-muted); font-size: 9pt; letter-spacing: 0.04em; }
+.xds-chart { margin: 0; border-top: 0.3mm solid var(--print-gold); border-bottom: 0.3mm solid var(--print-gold); padding: 1.5mm 0; }
+.xds-chart > div { display: grid; grid-template-columns: 22mm 1fr; gap: 3mm; padding: 0.6mm 0; }
+.xds-chart dt { color: var(--print-cinnabar); font-weight: 600; }
+.xds-chart dd { margin: 0; }
+.xds-names { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 5mm; align-content: start; }
+.xds-name { --xds-c: var(--print-gold); padding: 2.2mm 3mm; background: #fbf6ec; border: 0.25mm solid var(--print-hairline); border-top: 0.8mm solid var(--xds-c); break-inside: avoid; }
+.xds-name[data-diem="Nhiên đăng"] { --xds-c: #b9772e; }
+.xds-name[data-diem="Bối quang"] { --xds-c: #c9a25a; }
+.xds-name[data-diem="Đồ tỳ"] { --xds-c: #9c3a24; }
+.xds-name p { margin: 0 0 0.8mm; }
+.xds-name-h { font-family: var(--display, "Cormorant Garamond", serif); font-weight: 600; font-size: 15pt; line-height: 1.1; }
+.xds-name-sub { color: var(--print-cinnabar); font-size: 8.5pt; }
+.xds-names--dense { font-size: 8pt; line-height: 1.35; }
+.xds-names--dense .xds-name-h { font-size: 12.5pt; }
+.xds-note { margin: auto 0 0; padding-top: 2mm; border-top: 0.25mm solid var(--print-hairline); color: var(--print-muted); font-size: 7.5pt; text-align: center; }
+
+/* the on-screen copy stays out of view; on paper it is the whole page */
+.xds-host { position: fixed; left: -9999px; top: 0; pointer-events: none; }
+@media print { .xds-host { position: static; } }
