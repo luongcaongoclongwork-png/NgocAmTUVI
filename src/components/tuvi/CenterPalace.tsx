@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import type { VietnameseChartDTO, VietnameseHoroscopeDTO } from "@/lib/tuvi/types/VietnameseChart";
-import { getOwnerChartViewModel } from "@/lib/tuvi/presentation/ownerViewModel";
+import { getOwnerChartViewModel, namHienThi } from "@/lib/tuvi/presentation/ownerViewModel";
 import { InfoRow } from "./InfoRow";
 import "./ngocAmChart.css";
 
@@ -63,7 +63,7 @@ export default function CenterPalace({
 
       <div className="center-info-group">
         <InfoRow label="Họ và tên" value={vm.name || "—"} />
-        <InfoRow label="Năm" value={vm.solarYear} secondary={vm.yearGanzhi} />
+        <InfoRow label="Năm" value={namHienThi(vm)} secondary={vm.yearGanzhi} />
         <InfoRow
           label="Tháng"
           value={vm.solarMonth !== undefined ? `${vm.solarMonth}${vm.lunarMonth !== undefined ? ` (${vm.lunarMonth}${vm.lunarIsLeap ? " nhuận" : ""})` : ""}` : undefined}

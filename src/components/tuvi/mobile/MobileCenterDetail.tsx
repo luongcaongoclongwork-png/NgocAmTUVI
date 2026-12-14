@@ -1,4 +1,4 @@
-import { getOwnerChartViewModel } from "@/lib/tuvi/presentation/ownerViewModel";
+import { getOwnerChartViewModel, namHienThi } from "@/lib/tuvi/presentation/ownerViewModel";
 import type { VietnameseChartDTO, VietnameseHoroscopeDTO } from "@/lib/tuvi/types/VietnameseChart";
 
 function Row({ label, value, secondary }: { label: string; value?: React.ReactNode; secondary?: React.ReactNode }) {
@@ -43,7 +43,7 @@ export function MobileCenterDetail({
       <dl className="space-y-4 pt-3">
         <section>
           <p className="tracking-label mb-1 text-[12px] font-medium uppercase text-walnut/55">Sinh thần</p>
-          <Row label="Năm" value={vm.solarYear} secondary={vm.yearGanzhi} />
+          <Row label="Năm" value={namHienThi(vm)} secondary={vm.yearGanzhi} />
           <Row
             label="Tháng"
             value={vm.solarMonth !== undefined ? `${vm.solarMonth}${vm.lunarMonth !== undefined ? ` (${vm.lunarMonth}${vm.lunarIsLeap ? " nhuận" : ""})` : ""}` : undefined}
