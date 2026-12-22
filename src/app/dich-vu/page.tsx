@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Dịch Vụ — Ngọc Âm",
   description:
     "Toàn bộ các phiên Xuyên vấn Tử Vi, tư vấn Phong Thuỷ và Xuyên Vấn Đại Chủ Sự tại Ngọc Âm, kèm giá và thời lượng.",
+  alternates: { canonical: "/dich-vu" },
 };
 
 const GROUPS = [

@@ -59,7 +59,9 @@ export async function exportChartAsPdf(printPageNode: HTMLElement, filename: str
   const { jsPDF } = await import("jspdf");
 
   const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-  pdf.addImage(canvas.toDataURL("image/png"), "PNG", 0, 0, 210, 297);
+  // JPEG at 95%: about 1.5 MB instead of 25 MB (jsPDF stores a PNG's pixels uncompressed), with no visible change to
+  // the small text at 300dpi. The page background is opaque, so nothing is lost by dropping transparency.
+  pdf.addImage(canvas.toDataURL("image/jpeg", 0.95), "JPEG", 0, 0, 210, 297);
   // Ask PDF readers to print at actual size, not "fit to printable area" (which shrinks the sheet a few percent and
   // makes the printed PDF smaller than the same chart printed straight from /la-so/print).
   pdf.viewerPreferences({ PrintScaling: "None" });

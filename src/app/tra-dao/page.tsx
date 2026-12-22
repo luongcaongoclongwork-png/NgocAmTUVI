@@ -30,6 +30,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Trà Đạo — Ngọc Âm",
   description: "Trà Đạo Ngọc Âm cùng Trà Sư Khương: thuận tự nhiên mà pha, tĩnh tâm mà uống, chân thành mà đối đãi.",
+  alternates: { canonical: "/tra-dao" },
 };
 
 /** Asking about one thing carries its name to the form, so nobody has to type it again. */

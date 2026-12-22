@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Sổ Tay Ngọc Âm: Kiến thức và Phật học",
   description:
     "Sổ tay Ngọc Âm gồm hai phần. Kiến thức: Tử Vi, Phong Thuỷ, văn hoá và phát triển nội lực. Phật học: vô thường, nhân quả, tỉnh thức và buông xả trong cách Ngọc Âm Xuyên vấn.",
+  alternates: { canonical: "/kien-thuc" },
 };
 
 const PHAT_HOC = "Phật học";

@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Lập Lá Số Tử Vi — Ngọc Âm",
   description:
     "Lập lá số Tử Vi theo hệ Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang): an sao, Miếu Vượng Đắc Bình Hãm, Khôi Việt, Tứ Hóa, Tuần Triệt chuẩn Việt Nam.",
+  alternates: { canonical: "/lap-la-so" },
 };
 
 export default function LapLaSoPage() {

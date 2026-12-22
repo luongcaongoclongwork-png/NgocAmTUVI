@@ -15,10 +15,20 @@ const heading = Playfair_Display({
   subsets: ["latin", "vietnamese"],
   weight: ["500", "600", "700", "900"],
   style: ["normal", "italic"],
+  preload: false,
 });
 
+// Preload only what the first screen of every page uses (measured 2026-12-22): Be Vietnam Pro 400–600 and upright
+// Cormorant. The other weights are declared by a second call to the same family, so they stay available and are
+// fetched only by pages whose text asks for them.
 const body = Be_Vietnam_Pro({
   variable: "--font-body",
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600"],
+});
+
+const bodyMore = Be_Vietnam_Pro({
+  variable: "--font-body-more",
   subsets: ["latin", "vietnamese"],
   // 900 added for Trung Cung's own legibility treatment (ngocAmChart.css's
   // ".center-info-label"/".center-info-value" etc) — without a real 900
@@ -28,7 +38,9 @@ const body = Be_Vietnam_Pro({
   // 700 added 2026-09-21: the print chart asks for 650/700 (Tu Hoa tags, the
   // XUYEN GIA label), which with no 700 file loaded snapped up to 900 (Black).
   // Be Vietnam Pro is a static family (100-step weights), so 650 resolves to 700.
-  weight: ["300", "400", "500", "600", "700", "900"],
+  weight: ["300", "700", "900"],
+  preload: false,
+  adjustFontFallback: false,
 });
 
 // Thuỷ Mặc design: Cormorant for headings, Noto Serif Display for the calendar numerals.
@@ -36,13 +48,22 @@ const inkDisplay = Cormorant_Garamond({
   variable: "--de-display",
   subsets: ["latin", "vietnamese"],
   weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+});
+
+const inkDisplayItalic = Cormorant_Garamond({
+  variable: "--de-display-italic",
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600"],
+  style: ["italic"],
+  preload: false,
+  adjustFontFallback: false,
 });
 
 const inkNumerals = Noto_Serif_Display({
   variable: "--dd-num",
   subsets: ["latin", "vietnamese"],
   weight: ["300", "500"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -66,7 +87,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="vi"
       data-scroll-behavior="smooth"
-      className={`${heading.variable} ${body.variable} ${inkDisplay.variable} ${inkNumerals.variable} h-full antialiased`}
+      className={`${heading.variable} ${body.variable} ${bodyMore.variable} ${inkDisplay.variable} ${inkDisplayItalic.variable} ${inkNumerals.variable} h-full antialiased`}
       // The inline script below adds `js` before first paint; React must not
       // treat that extra class as a hydration mismatch.
       suppressHydrationWarning

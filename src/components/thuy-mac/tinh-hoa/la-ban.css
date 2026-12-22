@@ -46,11 +46,23 @@
 .thRead-item.is-doc { background: var(--raised); box-shadow: inset 2px 0 0 var(--accent); }
 .lb-quai { color: var(--muted); font-family: serif; }
 
+/* phones: names stay ≥ 12px, and name + card fit the gap between two neighbouring cung so nothing covers anything */
 @media (width < 480px) {
-  .lb-cung { min-width: 46px; min-height: 46px; padding: 2px; }
-  .lb-cung-ten { font-size: 11.5px; }
-  .lb-cung .thCard--sm { width: 30px; height: 42px; }
-  .lb-cung .thCard--sm .thCard-pip { font-size: 15px; }
+  .lb-cung { min-width: 46px; min-height: 46px; padding: 2px; gap: 1px; align-content: center; }
+  .lb-cung-ten { font-size: 13px; line-height: 1.2; padding: 0 3px; }
+  .lb-engrave { font-size: 11px; }
+  /* the four corner names lean toward the heart, clear of the quẻ ring */
+  .lb-cung:is(:nth-of-type(2), :nth-of-type(4)) .lb-cung-ten { translate: calc(-1 * var(--lb-nghieng, 9px)) 0; }
+  .lb-cung:is(:nth-of-type(6), :nth-of-type(8)) .lb-cung-ten { translate: var(--lb-nghieng, 9px) 0; }
+  .lb-cung .thCard--sm { width: 28px; height: 39px; }
+  .lb-cung .thCard--sm .thCard-pip { font-size: 14px; }
+}
+@media (width < 380px) { .lb-dial { --lb-nghieng: 6px; } }
+@media (width < 360px) {
+  .lb-dial { --lb-nghieng: 4px; }
+  .lb-cung-ten { font-size: 12px; padding: 0 2px; }
+  .lb-cung .thCard--sm { width: 24px; height: 33px; }
+  .lb-cung .thCard--sm .thCard-pip { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lb-thread, .lb-dial.is-tinh .lb-thread { transition: none; }

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Tử Vi Xuyên Tam Diệm — Ngọc Âm",
   description:
     "Xuyên vấn Tử Vi tại Ngọc Âm: Xuyên vấn, định hướng, phát triển nội lực và chuyển hoá điều bất như ý, cùng Xuyên giả Nguyễn Minh Trang.",
+  alternates: { canonical: "/tu-vi" },
 };
 
 const stages = [

@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Vật Phẩm Ngọc Âm",
   description:
     "Ngọc phỉ thuý, ngọc Hoà Điền, đá phong thuỷ và đồ phong thuỷ được Ngọc Âm tuyển chọn. Liên hệ để được tư vấn trực tiếp trước khi đặt.",
+  alternates: { canonical: "/cua-hang" },
 };
 
 /** Asking about one piece carries its name to the form, so nobody has to type it again. */

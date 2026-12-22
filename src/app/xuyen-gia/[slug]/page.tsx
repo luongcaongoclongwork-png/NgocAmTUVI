@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${p.name}, ${p.field} — Ngọc Âm`,
     description: p.about,
+    alternates: { canonical: `/xuyen-gia/${p.slug}` },
     openGraph: p.photo ? { images: [{ url: p.photo, alt: `Chân dung ${p.name}` }] } : undefined,
   };
 }

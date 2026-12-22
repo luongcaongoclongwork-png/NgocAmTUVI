@@ -8,7 +8,7 @@
 .xn[data-diem="boi-quang"], .xnDiem[data-diem="boi-quang"] { --xn-c: var(--xn-bq); }
 .xn[data-diem="do-ty"], .xnDiem[data-diem="do-ty"] { --xn-c: var(--xn-dt); }
 
-.xnStep { display: grid; gap: 18px; padding: clamp(36px, 6vw, 64px) 0; border-top: 1px solid var(--line); }
+.xnStep { grid-template-columns: minmax(0, 1fr); display: grid; gap: 18px; padding: clamp(36px, 6vw, 64px) 0; border-top: 1px solid var(--line); }
 .xnStep:first-child { border-top: 0; padding-top: 0; }
 .xnH { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; }
 .xnLead { margin: 0; max-width: 60ch; color: var(--muted); line-height: 1.7; }

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Gửi đôi dòng đến Ngọc Âm",
   description:
     "Hãy để lại đôi dòng về điều bạn đang cân nhắc. Ngọc Âm sẽ đọc kỹ những chia sẻ ấy và chuẩn bị một góc nhìn phù hợp với hoàn cảnh của bạn.",
+  alternates: { canonical: "/lien-he" },
 };
 
 /** Where a picked tea or piece came from, so the form can offer the way back. */

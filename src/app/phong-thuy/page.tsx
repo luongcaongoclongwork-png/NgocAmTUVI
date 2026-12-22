@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Phong Thuỷ Là Tịnh — Ngọc Âm",
   description:
     "Tư vấn Phong Thuỷ Dương Trạch và Âm Trạch tại Ngọc Âm, cùng Thầy Tịnh: quan sát, tịnh hoá, hài hoà và tự chủ hướng đến thịnh vượng chân thật.",
+  alternates: { canonical: "/phong-thuy" },
 };
 
 const principles = [

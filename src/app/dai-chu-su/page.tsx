@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Xuyên Vấn Đại Chủ Sự — Ngọc Âm",
   description:
     "Xuyên Vấn Đại Chủ Sự, dành riêng cho business coaching. Luận Diệm Bản cùng Đại Chủ Sự để hiểu rõ chính mình trước khi dẫn dắt người khác.",
+  alternates: { canonical: "/dai-chu-su" },
 };
 
 const threeWords = [
