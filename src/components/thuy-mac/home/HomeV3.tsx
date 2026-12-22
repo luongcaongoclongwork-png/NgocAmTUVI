@@ -223,7 +223,7 @@ export default async function HomeV3() {
       <InkSection id="ve-ngoc-am" backdrop={{ image: "/images/07-hau-nhan-kham-thien-giam.png", position: "top" }}>
         <div className="hAbout">
           <div className="hAbout-img ip-r">
-            <Image src="/images/23-homepage-heritage-study.webp" alt="Thư phòng cổ Việt Nam nhìn ra sân nhà" fill sizes="(min-width: 900px) 560px, 100vw" />
+            <Image src="/images/nen/H09-ngang.webp" style={{ objectPosition: "88% 50%" }} alt="Lầu cổ xứ Huế trong nắng sớm" fill sizes="(min-width: 900px) 560px, 100vw" />
           </div>
           <div className="hAbout-text ip-r">
             <p className="ipEyebrow">Hậu nhân Khâm Thiên Giám</p>

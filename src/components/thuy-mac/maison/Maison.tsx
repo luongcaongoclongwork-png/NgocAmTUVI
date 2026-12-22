@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { CuuDinhLandscape } from "../ornaments";
 import type { Portrait } from "./people";
+import { PortraitEmpty } from "../kit";
 import "./maison.css";
 
 /**
@@ -17,6 +18,7 @@ export function ScrollPortrait({ p, sizes, priority = false }: { p: Portrait; si
     <span className="mScroll">
       <span className="mScroll-paint">
         {p.photo && <Image src={p.photo} alt={`Chân dung ${p.name}`} fill sizes={sizes} priority={priority} style={{ objectPosition: p.focus }} />}
+        {!p.photo && <PortraitEmpty name={p.name} />}
       </span>
     </span>
   );

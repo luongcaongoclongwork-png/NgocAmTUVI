@@ -278,3 +278,43 @@
 @media (width < 640px) {
   .tmBar { padding-inline: 20px; }
 }
+
+/* ---------- refinements approved by the owner, 2026-12-22 ---------- */
+@media (min-width: 1024px) {
+  /* the sentence under the lead is reading text (17px), kept inside the painting's clear left half */
+  .ip .ipHero-lede small { font-size: 17px; line-height: 1.7; max-width: 30em; margin-top: 12px; }
+}
+/* five hanging scrolls: one row on a wide screen, three and two (centred) below it */
+@media (min-width: 1180px) {
+  .ip .ipHang:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 26px; }
+  .ip .ipHang:has(> :nth-child(5):last-child) .ipHang-item { padding-inline: 18px; }
+}
+@media (min-width: 860px) and (max-width: 1179px) {
+  .ip .ipHang:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ip .ipHang:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+  .ip .ipHang:has(> :nth-child(5):last-child) > :nth-child(4) { grid-column: 2 / span 2; }
+}
+/* a biography's paragraphs stand apart */
+.ip .ipPerson-text p:not(.ipPerson-role) + p { margin-top: 1em; }
+.ip .ipPerson-text p { margin-bottom: 0; }
+.ip .ipPerson-text .ipLink { margin-top: 1em; }
+/* footer: page names stay on one line; the smallest phones (under 350px) keep the two equal columns and may wrap */
+@media (width >= 350px) {
+  .tmFoot nav ul { grid-template-columns: max-content minmax(0, 1fr); column-gap: clamp(14px, 3vw, 40px); }
+  .tmFoot nav a { white-space: nowrap; }
+}
+@media (width <= 400px) { .tmFoot nav a { font-size: 15px; } }
+/* a tablet: contact and pages side by side, the latest notes on their own row below */
+@media (860px < width < 1180px) {
+  .tmFoot .tmFoot-grid { grid-template-columns: minmax(0, 1fr) max-content; }
+  .tmFoot .tmFoot-grid > :last-child { grid-column: 1 / -1; }
+}
+@media (width >= 1180px) { .tmFoot .tmFoot-grid { grid-template-columns: 1.1fr 1.35fr 1.15fr; } }
+/* home: every section title in the same hand */
+.ip .ipSec .hNotes-head .ipH2 { text-transform: none; letter-spacing: 0; font-size: var(--fs-h2) !important; }
+.ip .ipSec .hGoods b { font: 600 var(--fs-h3)/1.25 var(--display) !important; letter-spacing: 0; text-transform: none; }
+/* no portrait yet: the name written on the paper over the Cửu Đỉnh mountains */
+.portraitEmpty { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; color: var(--bronze); }
+.portraitEmpty b { position: absolute; inset: 24% 12% auto; text-align: center; font: 600 clamp(26px, 2.6vw, 38px)/1.2 var(--display); color: var(--accent); text-wrap: balance; }
+.portraitEmpty svg { width: 160%; max-width: none; margin-left: -28%; height: auto; opacity: 0.75; }
+.ip .ipHang-item b { text-wrap: balance; }
