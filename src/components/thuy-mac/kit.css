@@ -226,3 +226,8 @@
 .ipResult { padding: 76px 0 48px; background: var(--paper); }
 .ipResult .ipToolH1 { font-family: var(--display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; color: var(--accent); }
 .ipResult .la-so-result-page { padding-top: 32px; }
+
+/* a person whose portrait has not been uploaded yet: the name over the Cửu Đỉnh line, never an empty box */
+.portraitEmpty { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; color: var(--accent); }
+.portraitEmpty b { position: absolute; inset: 24% 12% auto; text-align: center; font: 600 clamp(26px, 2.6vw, 38px)/1.2 var(--display); color: var(--accent); text-wrap: balance; }
+.portraitEmpty svg { width: 160%; max-width: none; margin-left: -28%; height: auto; opacity: 0.6; }

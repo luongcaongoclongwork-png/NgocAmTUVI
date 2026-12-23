@@ -49,13 +49,11 @@ export default function LapLaSoClient() {
     // this AND the PageBanner above it) now lives in app/lap-la-so/page.tsx
     // — this component only renders the form column on top of it.
     <div className="relative mx-auto max-w-[1320px] px-6 py-4 lg:px-10">
-      {/* INNER background slot — scoped to just the form card's own box. */}
+      {/* The form card; the page's own outer-bg shows faintly through its scrim. */}
       <div
-        className="ipToolCard relative mx-auto max-w-2xl overflow-hidden border border-walnut/15 bg-cover bg-center p-6 sm:p-8"
-        style={{ backgroundImage: "url(/images/lap-la-so/inner-bg.jpg)" }}
+        className="ipToolCard relative mx-auto max-w-2xl overflow-hidden border border-walnut/15 p-6 sm:p-8"
       >
-        {/* Scrim between the background (this card's own inner-bg, or —
-            while that slot is still empty — the page-level outer-bg
+        {/* Scrim between the background (the page-level outer-bg
             showing through) and the form, so field labels/inputs stay
             legible over a busy image instead of sitting directly on it.
             95% (not the original 75%) because on mobile the card's own top

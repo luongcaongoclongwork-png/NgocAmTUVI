@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Về Ngọc Âm",
   description:
     "Ngọc Âm, hậu nhân Khâm Thiên Giám dưới triều vua Minh Mạng, triều Nguyễn. Mạch truyền thừa, những người Xuyên vấn và tinh thần Khương – Lạc – Tịnh.",
+  alternates: { canonical: "/ve-ngoc-am" },
 };
 
 const spirit = [

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useActionState, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { submitLeadAction, type SubmitLeadState } from "@/app/lien-he/actions";
@@ -394,7 +394,7 @@ function LetterForm({
               "Gửi lời nhắn"
             )}
           </button>
-          <p className="mt-3 text-[13px] leading-relaxed text-ink/55">
+          <p className="mt-3 text-[13px] leading-relaxed text-ink/75">
             Ngọc Âm sẽ hồi đáp trong một ngày làm việc.
           </p>
         </div>
@@ -458,8 +458,14 @@ function FieldError({ field, message }: { field: FieldName; message?: string }) 
 }
 
 function ReplyLetter({ interest, zaloUrl }: { interest: string; zaloUrl: string | null }) {
+  const ref = useRef<HTMLDivElement>(null);
+  // The form is much taller than the reply: bring the reply to the visitor, wherever they pressed "Gửi".
+  useEffect(() => {
+    ref.current?.focus({ preventScroll: true });
+    ref.current?.scrollIntoView({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  }, []);
   return (
-    <div role="status" aria-live="polite">
+    <div ref={ref} tabIndex={-1} role="status" aria-live="polite" className="scroll-mt-28 outline-none">
       <LetterFrame>
         <div className="lienhe-reply-panel">
           <p className="tracking-label text-[12px] font-medium uppercase text-gold-deep">

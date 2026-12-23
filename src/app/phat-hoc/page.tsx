@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Phật học — Ngọc Âm",
   description:
     "Ngọc Âm ứng dụng tinh thần Phật học (vô thường, nhân quả, tỉnh thức và buông xả) vào cách Xuyên vấn Tử Vi và tư vấn Phong Thuỷ.",
+  alternates: { canonical: "/phat-hoc" },
 };
 
 const spirit = [

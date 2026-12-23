@@ -7,6 +7,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Sổ tay Ngọc Âm",
   description: "Tử Vi, Phong Thuỷ, Phật học, văn hoá và phát triển nội lực: tri thức phương Đông đọc theo nhịp sống hiện đại.",
+  alternates: { canonical: "/kien-thuc" },
 };
 
 export default async function SoTayPage() {

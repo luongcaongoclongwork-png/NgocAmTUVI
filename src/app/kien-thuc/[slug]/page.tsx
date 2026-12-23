@@ -37,6 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${article.title} — Sổ tay Ngọc Âm`,
     description: article.excerpt,
+    alternates: { canonical: `/kien-thuc/${article.slug}` },
     // the cover is the share preview for this article
     openGraph: {
       type: "article",

@@ -157,6 +157,16 @@ export function InkServices({ items }: { items: readonly Service[] }) {
   );
 }
 
+/** Stands in until a portrait is uploaded in /admin. */
+export function PortraitEmpty({ name }: { name: string }) {
+  return (
+    <span className="portraitEmpty" aria-hidden="true">
+      <b>{name}</b>
+      <CuuDinhLandscape />
+    </span>
+  );
+}
+
 /** A person, their portrait washing in like ink. */
 export function InkPerson({
   name,
@@ -177,7 +187,7 @@ export function InkPerson({
 }) {
   return (
     <div className={`ipPerson ${reverse ? "ipPerson--rev" : ""}`}>
-      <span className="ipPortrait">{photo && <Image src={photo} alt={`Chân dung ${name}`} fill sizes="(min-width: 900px) 34vw, 80vw" />}</span>
+      <span className="ipPortrait">{photo && <Image src={photo} alt={`Chân dung ${name}`} fill sizes="(min-width: 900px) 34vw, 80vw" />}{!photo && <PortraitEmpty name={name} />}</span>
       <div className="ipPerson-text ip-r">
         <p className="ipPerson-role">{role}</p>
         <h3>{name}</h3>

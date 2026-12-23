@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Vật phẩm Ngọc Âm",
   description:
     "Ngọc phỉ thuý, ngọc Hoà Điền, đá phong thuỷ và đồ phong thuỷ được Ngọc Âm tuyển chọn. Liên hệ để được tư vấn trực tiếp trước khi đặt.",
+  alternates: { canonical: "/cua-hang" },
 };
 
 export default async function VatPhamPage() {
